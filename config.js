@@ -43,9 +43,9 @@ const SITE = {
   links: [
     {
       style: "featured",
-      badge: "📍 Free guide",
-      title: "Tallinn, Estonia 🏰",
-      subtitle: "Our day-by-day itinerary for the fairytale capital of the Baltics",
+      badge: "📍 Europe · Free guide",
+      title: "Tallinn, Estonia 🇪🇪",
+      subtitle: "Our day-by-day itinerary for one of Europe's most fairytale cities",
       cta: "Open itinerary",
       url: "images/cards/card-1/Tallinn_Estonia.pdf",
       image: "images/cards/card-1/image.jpg",
