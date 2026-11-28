@@ -14,38 +14,41 @@ Linktree/
     ├── header/
     │   └── image.jpg           ← big top photo
     ├── cards/
-    │   └── card-1/image.jpg    ← photo for a new card (create folders as needed)
-    ├── youtube/
-    │   ├── banner.jpg          ← YouTube channel banner
-    │   └── profile.jpg         ← YouTube profile picture
-    └── shop/
-        ├── product-1/image.jpg
-        └── product-2/image.jpg
+    │   └── card-1/
+    │       ├── image.jpg            ← card photo (Tallinn)
+    │       └── Tallinn_Estonia.pdf  ← file the card opens
+    └── youtube/
+        ├── banner.jpg          ← YouTube channel banner
+        └── profile.jpg         ← YouTube profile picture
 ```
 
 ## Add a new card
 
-1. Create a folder: `images/cards/card-1/`
-2. Put your photo in it and name it `image.jpg` (landscape photos look best)
-3. Open `config.js`, find the `links: [` section, and add:
+1. Create the next folder, e.g. `images/cards/card-2/`
+2. Put your photo in it named `image.jpg` (landscape photos look best).
+   If the card should open a PDF, put the PDF in the same folder.
+3. Open `config.js`, find the `links: [` section, and add (where you want it to appear):
 
    ```js
    {
      style: "featured",
-     title: "Paris Travel Guide 🗼",
-     url: "https://your-link-here",
-     image: "images/cards/card-1/image.jpg",
+     badge: "📍 Free guide",
+     title: "Paris in 3 Days 🗼",
+     subtitle: "Short line that makes people want to click",
+     highlights: ["3 days", "Budget tips"],
+     cta: "Open itinerary",
+     url: "images/cards/card-2/Paris.pdf",
+     image: "images/cards/card-2/image.jpg",
    },
    ```
+
+   `badge`, `subtitle`, `highlights` and `cta` are optional. `url` can also be a website link.
+   Avoid spaces in file names (use `_` instead).
 
 4. Publish (see below).
 
 Use `style: "button"` instead for a slim button. Buttons can take `icon: "youtube"`
-(or instagram, email, whatsapp…) or `image: "images/cards/card-3/image.jpg"` as a small round thumbnail.
-
-## Add a shop product
-
-Same idea: create `images/shop/product-3/image.jpg`, then add a block to the `shop: [` section of `config.js`.
+(or instagram, email, whatsapp…) or `image: "images/cards/card-2/image.jpg"` as a small round thumbnail.
 
 ## YouTube stats (automatic)
 

@@ -37,9 +37,20 @@ const SITE = {
 
   /* ---------- "Links" tab ----------
      style: "featured" -> big photo card (like Kivaago trip cards)
+                          optional: badge, subtitle, highlights, cta
      style: "button"   -> slim button; "image" is optional small thumbnail
      style: "youtube"  -> YouTube channel card with banner, profile pic & stats */
   links: [
+    {
+      style: "featured",
+      badge: "📍 Free guide",
+      title: "Tallinn in 48 Hours 🏰",
+      subtitle: "Our day-by-day itinerary for the fairytale capital of the Baltics",
+      highlights: ["2 days · 2 nights", "≈ €718 for 2", "Hotel, route & food tips"],
+      cta: "Open itinerary",
+      url: "images/cards/card-1/Tallinn_Estonia.pdf",
+      image: "images/cards/card-1/image.jpg",
+    },
     {
       style: "youtube",
       title: "Watch Love on Loop videos",
@@ -52,12 +63,18 @@ const SITE = {
       stats: { subscribers: "134", views: "97.6K", videos: "52" },
     },
 
-    /* 👉 Template for a new card — copy, remove the comment marks, edit:
+    /* 👉 Template for a new card — copy, remove the comment marks, edit.
+       "url" can be a website or a PDF inside the card folder.
+       badge / subtitle / highlights / cta are optional — delete lines you don't need.
     {
       style: "featured",
-      title: "Paris Travel Guide 🗼",
-      url: "https://your-link-here",
-      image: "images/cards/card-1/image.jpg",
+      badge: "📍 Free guide",
+      title: "Paris in 3 Days 🗼",
+      subtitle: "Short line that makes people want to click",
+      highlights: ["3 days", "Budget tips"],
+      cta: "Open itinerary",
+      url: "images/cards/card-2/Paris.pdf",
+      image: "images/cards/card-2/image.jpg",
     },
     */
 
@@ -66,23 +83,6 @@ const SITE = {
       title: "DM us on Instagram 💌",
       url: "https://ig.me/m/love.on.loop_",
       icon: "instagram",
-    },
-  ],
-
-  /* ---------- "Shop" tab ----------
-     Delete everything inside [ ] to hide the Shop tab completely. */
-  shop: [
-    {
-      title: "Inddus Embellished Sleeveless Crop Top With Skirt",
-      tag: "Prewedding outfits",
-      url: "https://www.myntra.com/mailers/apparel-set/inddus/inddus-embellished-sleeveless-crop-top-with-skirts/26004964/buy?utm_source=ugc_affiliate&utm_medium=social_share_pdp&utm_campaign=He4mhG6s&affiliate_id=He4mhG6s",
-      image: "images/shop/product-1/image.jpg",
-    },
-    {
-      title: "Indira Vastra Soft Silk Lime Green Lehenga Set",
-      tag: "Prewedding outfits",
-      url: "https://www.bullionknot.com/collections/lehengas-under-7999/products/indira-vastra-soft-silk-lime-green-lehenga-set",
-      image: "images/shop/product-2/image.jpg",
     },
   ],
 

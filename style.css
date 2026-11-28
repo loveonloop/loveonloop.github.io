@@ -103,59 +103,101 @@ a { color: inherit; text-decoration: none; }
 .socials a:hover { transform: translateY(-3px); color: var(--accent); }
 .socials svg { width: 100%; height: 100%; }
 
-/* ---------- Tabs ---------- */
-.tabs {
-  display: flex;
-  width: fit-content;
-  margin: 26px auto 0;
-  padding: 4px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-}
-.tabs[hidden] { display: none; }
-.tab {
-  border: none;
-  background: transparent;
-  color: var(--text);
-  font: 600 0.95rem "Poppins", sans-serif;
-  padding: 10px 30px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background 0.25s, color 0.25s;
-}
-.tab.active { background: var(--accent); color: var(--btn-text); }
-
 /* ---------- Links ---------- */
-.list,
-.shop-grid {
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
   padding: 26px 18px 0;
 }
-.list { display: flex; flex-direction: column; gap: 18px; }
-[hidden] { display: none !important; }
 
 .card {
   display: block;
   background: var(--accent);
   border: 3px solid #1a120b;
   border-radius: var(--radius);
-  padding: 10px;
+  padding: 10px 10px 16px;
+  text-align: center;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 .card:hover { transform: translateY(-3px) scale(1.01); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); }
-.card img {
+.card-media { position: relative; overflow: hidden; border-radius: calc(var(--radius) - 8px); }
+.card-media img {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: calc(var(--radius) - 8px);
+  transition: transform 0.6s ease;
+}
+.card:hover .card-media img { transform: scale(1.05); }
+.card-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(26, 18, 11, 0.85);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  backdrop-filter: blur(4px);
 }
 .card .card-title {
-  padding: 12px 8px 4px;
-  text-align: center;
-  font-weight: 600;
-  font-size: 1rem;
+  padding: 14px 8px 2px;
+  font-weight: 800;
+  font-size: 1.25rem;
   color: var(--btn-text);
+}
+.card-subtitle {
+  padding: 0 12px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--btn-text);
+  opacity: 0.85;
+}
+.card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+.card-chips span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(43, 29, 18, 0.35);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--btn-text);
+}
+.card-cta {
+  position: relative;
+  display: inline-block;
+  margin-top: 14px;
+  padding: 10px 26px;
+  border-radius: 999px;
+  background: #1a120b;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.95rem;
+  overflow: hidden;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+/* light sweep across the button to draw the eye */
+.card-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: shine 3s ease-in-out infinite;
+}
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes shine { 0%, 60% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .card-cta, .card-cta::after { animation: none; }
 }
 
 /* ---------- YouTube channel card ---------- */
@@ -239,42 +281,6 @@ a { color: inherit; text-decoration: none; }
 }
 .button .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .button .thumb svg { width: 26px; height: 26px; }
-
-/* ---------- Shop ---------- */
-.shop-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
-.product {
-  background: #fff;
-  color: #1a120b;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-  transition: transform 0.2s;
-}
-.product:hover { transform: translateY(-3px); }
-.product img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-}
-.product .info { padding: 10px 12px 14px; }
-.product .tag {
-  font-size: 0.68rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  color: #9a6b1f;
-}
-.product .name {
-  margin-top: 4px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  line-height: 1.35;
-}
 
 /* ---------- Footer / toast ---------- */
 .footer {

@@ -103,8 +103,18 @@ function renderLinks(links = []) {
       a = renderYouTube(item);
     } else if (item.style === "featured") {
       a = el("a", { ...linkAttrs(item.url), class: "card" });
-      a.appendChild(el("img", { src: item.image, alt: item.title, loading: "lazy" }));
+      const media = el("div", { class: "card-media" });
+      media.appendChild(el("img", { src: item.image, alt: item.title, loading: "lazy" }));
+      if (item.badge) media.appendChild(text("span", "card-badge", item.badge));
+      a.appendChild(media);
       a.appendChild(text("div", "card-title", item.title));
+      if (item.subtitle) a.appendChild(text("p", "card-subtitle", item.subtitle));
+      if (item.highlights && item.highlights.length) {
+        const chips = el("div", { class: "card-chips" });
+        item.highlights.forEach((h) => chips.appendChild(text("span", "", h)));
+        a.appendChild(chips);
+      }
+      if (item.cta) a.appendChild(text("span", "card-cta", `${item.cta} →`));
     } else {
       a = el("a", { ...linkAttrs(item.url), class: "button" });
       if (item.image || item.icon) {
@@ -117,28 +127,6 @@ function renderLinks(links = []) {
     }
     $("links").appendChild(a);
   });
-}
-
-function renderShop(items = []) {
-  if (!items.length) return;
-  $("tabs").hidden = false;
-  items.forEach((p) => {
-    const a = el("a", { ...linkAttrs(p.url), class: "product" });
-    a.appendChild(el("img", { src: p.image, alt: p.title, loading: "lazy" }));
-    const info = el("div", { class: "info" });
-    if (p.tag) info.appendChild(text("div", "tag", p.tag));
-    info.appendChild(text("div", "name", p.title));
-    a.appendChild(info);
-    $("shop").appendChild(a);
-  });
-
-  document.querySelectorAll(".tab").forEach((tab) =>
-    tab.addEventListener("click", () => {
-      document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t === tab));
-      $("links").hidden = tab.dataset.tab !== "links";
-      $("shop").hidden = tab.dataset.tab !== "shop";
-    })
-  );
 }
 
 function setupShare() {
@@ -158,5 +146,4 @@ applyTheme(SITE.theme);
 renderHeader(SITE.header);
 renderSocials(SITE.socials);
 renderLinks(SITE.links);
-renderShop(SITE.shop);
 setupShare();
