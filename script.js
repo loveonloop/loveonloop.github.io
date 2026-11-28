@@ -66,11 +66,26 @@ function renderYouTube(item) {
   [["subscribers", "Subscribers"], ["views", "Views"], ["videos", "Videos"]].forEach(([key, label]) => {
     if (!s[key]) return;
     const box = el("div");
-    box.appendChild(text("strong", "", s[key]));
+    const num = text("strong", "", s[key]);
+    num.dataset.stat = key;
+    box.appendChild(num);
     box.appendChild(text("span", "", label));
     stats.appendChild(box);
   });
   a.appendChild(stats);
+
+  // Numbers in config.js are a fallback; the daily GitHub Action keeps this file fresh
+  if (item.statsFile) {
+    fetch(`${item.statsFile}?t=${Date.now()}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((live) => {
+        if (!live) return;
+        stats.querySelectorAll("[data-stat]").forEach((n) => {
+          if (live[n.dataset.stat]) n.textContent = live[n.dataset.stat];
+        });
+      })
+      .catch(() => {});
+  }
 
   a.appendChild(text("div", "yt-title", item.title));
   if (item.channelName) {

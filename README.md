@@ -47,10 +47,16 @@ Use `style: "button"` instead for a slim button. Buttons can take `icon: "youtub
 
 Same idea: create `images/shop/product-3/image.jpg`, then add a block to the `shop: [` section of `config.js`.
 
-## Update YouTube stats
+## YouTube stats (automatic)
 
-In `config.js`, find the `style: "youtube"` block and edit the numbers in
-`stats: { subscribers: "134", views: "97.6K", videos: "52" }`.
+The subscriber / views / video numbers update **every day automatically**:
+a GitHub Action (`.github/workflows/update-youtube-stats.yml`) reads your channel
+and saves the numbers to `data/youtube-stats.json`. Nothing to do!
+
+- To update right now: GitHub repo → **Actions** → **Update YouTube stats** → **Run workflow**.
+- Before running `git push` yourself, run `git pull` first (the bot may have pushed new stats).
+- The numbers in `config.js` (`stats: {...}`) are only a backup if the file can't load.
+
 To change the banner or profile picture, replace the files in `images/youtube/` (keep the same names).
 
 ## Change the header photo
@@ -76,6 +82,7 @@ then open http://localhost:8000
 In this folder, run:
 
 ```
+git pull
 git add .
 git commit -m "Update page"
 git push

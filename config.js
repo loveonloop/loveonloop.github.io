@@ -47,7 +47,8 @@ const SITE = {
       url: "https://www.youtube.com/@LoveonLoop1?sub_confirmation=1",
       banner: "images/youtube/banner.jpg",
       profile: "images/youtube/profile.jpg",
-      // Update these numbers whenever you like (copy from YouTube Studio)
+      // Auto-updated daily by GitHub (see .github/workflows). Numbers below are only a fallback.
+      statsFile: "data/youtube-stats.json",
       stats: { subscribers: "134", views: "97.6K", videos: "52" },
     },
 
