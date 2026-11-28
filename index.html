@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@love.on.loop_ | Travel Couple</title>
+  <meta name="description" content="Two hearts, One journey & endless adventures! Travel guides, vlogs and shop by Love on Loop." />
+  <meta property="og:title" content="@love.on.loop_" />
+  <meta property="og:description" content="Two hearts, One journey & endless adventures! 🌍❤️" />
+  <meta property="og:image" content="images/header/image.jpg" />
+  <link rel="icon" href="images/header/image.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <button class="share-btn" id="shareBtn" aria-label="Share this page">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+    </button>
+
+    <header class="hero">
+      <img class="hero-img" id="heroImg" alt="" />
+      <div class="hero-text">
+        <h1 id="title"></h1>
+        <p class="tagline" id="tagline"></p>
+        <div class="bio" id="bio"></div>
+        <nav class="socials" id="socials"></nav>
+      </div>
+    </header>
+
+    <div class="tabs" id="tabs" hidden>
+      <button class="tab active" data-tab="links">Links</button>
+      <button class="tab" data-tab="shop">Shop</button>
+    </div>
+
+    <section class="list" id="links"></section>
+    <section class="shop-grid" id="shop" hidden></section>
+
+    <footer class="footer">Made with ❤️ by Love on Loop</footer>
+  </main>
+
+  <div class="toast" id="toast">Link copied!</div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

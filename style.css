@@ -1,0 +1,260 @@
+:root {
+  --bg: #3b2a1e;
+  --accent: #e2b866;
+  --text: #fff8ec;
+  --btn-text: #2b1d12;
+  --radius: 22px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Poppins", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.page {
+  position: relative;
+  max-width: 580px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+  overflow: hidden;
+}
+
+/* ---------- Share button ---------- */
+.share-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.share-btn:hover { transform: scale(1.08); }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; text-align: center; }
+
+.hero-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 640px;
+  object-fit: cover;
+  object-position: center 70%;
+  /* fade photo into the background colour */
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+}
+
+.hero-text {
+  position: relative;
+  margin-top: -90px;
+  padding: 0 20px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 8vw, 2.7rem);
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.tagline {
+  margin-top: 4px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.bio {
+  margin-top: 8px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 18px;
+}
+.socials a {
+  width: 34px;
+  height: 34px;
+  color: var(--text);
+  transition: transform 0.2s, color 0.2s;
+}
+.socials a:hover { transform: translateY(-3px); color: var(--accent); }
+.socials svg { width: 100%; height: 100%; }
+
+/* ---------- Tabs ---------- */
+.tabs {
+  display: flex;
+  width: fit-content;
+  margin: 26px auto 0;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.tabs[hidden] { display: none; }
+.tab {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: 600 0.95rem "Poppins", sans-serif;
+  padding: 10px 30px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+.tab.active { background: var(--accent); color: var(--btn-text); }
+
+/* ---------- Links ---------- */
+.list,
+.shop-grid {
+  padding: 26px 18px 0;
+}
+.list { display: flex; flex-direction: column; gap: 18px; }
+[hidden] { display: none !important; }
+
+.card {
+  display: block;
+  background: var(--accent);
+  border: 3px solid #1a120b;
+  border-radius: var(--radius);
+  padding: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover { transform: translateY(-3px) scale(1.01); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); }
+.card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - 8px);
+}
+.card .card-title {
+  padding: 12px 8px 4px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--btn-text);
+}
+
+.button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  padding: 10px 64px;
+  background: var(--accent);
+  color: var(--btn-text);
+  border: 3px solid #1a120b;
+  border-radius: 999px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s;
+}
+.button:hover { transform: translateY(-2px) scale(1.01); }
+.button .thumb {
+  position: absolute;
+  left: 8px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--btn-text);
+}
+.button .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.button .thumb svg { width: 26px; height: 26px; }
+
+/* ---------- Shop ---------- */
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.product {
+  background: #fff;
+  color: #1a120b;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+}
+.product:hover { transform: translateY(-3px); }
+.product img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.product .info { padding: 10px 12px 14px; }
+.product .tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #9a6b1f;
+}
+.product .name {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* ---------- Footer / toast ---------- */
+.footer {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 30px;
+  transform: translate(-50%, 80px);
+  background: #fff;
+  color: #111;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 500;
+  transition: transform 0.3s;
+}
+.toast.show { transform: translate(-50%, 0); }
+
+@media (min-width: 620px) {
+  body { background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), var(--bg); }
+  .page {
+    background: var(--bg);
+    margin-bottom: 30px;
+    margin-top: 30px;
+    border-radius: 28px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  }
+}
