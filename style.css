@@ -1,8 +1,10 @@
 :root {
-  --bg: #3b2a1e;
-  --accent: #e2b866;
-  --text: #fff8ec;
-  --btn-text: #2b1d12;
+  --bg: #4a1a24;
+  --accent: #e9c4cc;
+  --text: #f8eee6;
+  --btn-text: #4a1a24;
+  --dark: #2b0d14;
+  --cream: #f6ece4;
   --radius: 22px;
 }
 
@@ -114,7 +116,7 @@ a { color: inherit; text-decoration: none; }
 .card {
   display: block;
   background: var(--accent);
-  border: 3px solid #1a120b;
+  border: 3px solid var(--dark);
   border-radius: var(--radius);
   padding: 10px 10px 16px;
   text-align: center;
@@ -137,7 +139,7 @@ a { color: inherit; text-decoration: none; }
   left: 12px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(26, 18, 11, 0.85);
+  background: color-mix(in srgb, var(--dark) 85%, transparent);
   color: var(--accent);
   font-size: 0.75rem;
   font-weight: 600;
@@ -167,7 +169,7 @@ a { color: inherit; text-decoration: none; }
 .card-chips span {
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1.5px solid rgba(43, 29, 18, 0.35);
+  border: 1.5px solid color-mix(in srgb, var(--btn-text) 35%, transparent);
   font-size: 0.74rem;
   font-weight: 500;
   color: var(--btn-text);
@@ -178,8 +180,8 @@ a { color: inherit; text-decoration: none; }
   margin-top: 14px;
   padding: 10px 26px;
   border-radius: 999px;
-  background: #1a120b;
-  color: var(--accent);
+  background: var(--bg);
+  color: var(--cream);
   font-weight: 600;
   font-size: 0.95rem;
   overflow: hidden;
@@ -203,8 +205,9 @@ a { color: inherit; text-decoration: none; }
 /* ---------- YouTube channel card ---------- */
 .yt-card {
   display: block;
-  background: rgba(255, 255, 255, 0.08);
-  border: 3px solid var(--accent);
+  background: var(--cream);
+  color: var(--btn-text);
+  border: 3px solid var(--dark);
   border-radius: var(--radius);
   padding: 10px 10px 16px;
   text-align: center;
@@ -237,7 +240,7 @@ a { color: inherit; text-decoration: none; }
   grid-template-columns: repeat(3, 1fr);
   margin: 6px 0 12px;
 }
-.yt-stats strong { display: block; font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+.yt-stats strong { display: block; font-size: 1.25rem; font-weight: 700; color: var(--btn-text); }
 .yt-stats span { font-size: 0.72rem; opacity: 0.75; }
 .yt-title { font-weight: 600; font-size: 1.02rem; }
 .yt-channel {
@@ -259,7 +262,7 @@ a { color: inherit; text-decoration: none; }
   padding: 10px 64px;
   background: var(--accent);
   color: var(--btn-text);
-  border: 3px solid #1a120b;
+  border: 3px solid var(--dark);
   border-radius: 999px;
   font-weight: 600;
   text-align: center;

@@ -37,6 +37,8 @@ function applyTheme(t = {}) {
   if (t.accent) r.setProperty("--accent", t.accent);
   if (t.text) r.setProperty("--text", t.text);
   if (t.buttonText) r.setProperty("--btn-text", t.buttonText);
+  if (t.dark) r.setProperty("--dark", t.dark);
+  if (t.cream) r.setProperty("--cream", t.cream);
 }
 
 function renderHeader(h) {

@@ -88,9 +88,11 @@ const SITE = {
 
   /* ---------- Colours ---------- */
   theme: {
-    background: "#3b2a1e", // page background (deep coffee brown)
-    accent: "#e2b866",     // title, card borders, buttons (warm gold)
-    text: "#fff8ec",       // normal text
-    buttonText: "#2b1d12", // text on gold buttons
+    background: "#4a1a24", // page background (deep burgundy)
+    accent: "#e9c4cc",     // title, featured cards, buttons (blush pink)
+    text: "#f8eee6",       // normal text on the background (cream)
+    buttonText: "#4a1a24", // text on pink / cream cards (burgundy)
+    dark: "#2b0d14",       // card borders & badges (darkest burgundy)
+    cream: "#f6ece4",      // YouTube card background & button text (cream)
   },
 };
