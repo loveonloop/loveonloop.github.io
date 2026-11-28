@@ -44,7 +44,7 @@ const SITE = {
     {
       style: "featured",
       badge: "📍 Free guide",
-      title: "Tallinn in 48 Hours 🏰",
+      title: "Tallinn, Estonia 🏰",
       subtitle: "Our day-by-day itinerary for the fairytale capital of the Baltics",
       highlights: ["2 days · 2 nights", "≈ €718 for 2", "Hotel, route & food tips"],
       cta: "Open itinerary",
