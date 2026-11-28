@@ -46,7 +46,6 @@ const SITE = {
       badge: "📍 Free guide",
       title: "Tallinn, Estonia 🏰",
       subtitle: "Our day-by-day itinerary for the fairytale capital of the Baltics",
-      highlights: ["2 days · 2 nights", "≈ €718 for 2", "Hotel, route & food tips"],
       cta: "Open itinerary",
       url: "images/cards/card-1/Tallinn_Estonia.pdf",
       image: "images/cards/card-1/image.jpg",
