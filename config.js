@@ -37,19 +37,18 @@ const SITE = {
 
   /* ---------- "Links" tab ----------
      style: "featured" -> big photo card (like Kivaago trip cards)
-     style: "button"   -> slim button; "image" is optional small thumbnail */
+     style: "button"   -> slim button; "image" is optional small thumbnail
+     style: "youtube"  -> YouTube channel card with banner, profile pic & stats */
   links: [
     {
-      style: "featured",
-      title: "I wished for Europe, he made it happen ❤️",
-      url: "https://www.youtube.com/shorts/Mvy1i40E94E",
-      image: "images/cards/card-1/image.jpg",
-    },
-    {
-      style: "featured",
-      title: "365 Days of Us ❤️ | Our 3-Day South Indian Wedding Teaser",
-      url: "https://www.youtube.com/watch?v=cKl2z9DN0vM",
-      image: "images/cards/card-2/image.jpg",
+      style: "youtube",
+      title: "Watch Love on Loop videos",
+      channelName: "Love on Loop <3",
+      url: "https://www.youtube.com/@LoveonLoop1?sub_confirmation=1",
+      banner: "images/youtube/banner.jpg",
+      profile: "images/youtube/profile.jpg",
+      // Update these numbers whenever you like (copy from YouTube Studio)
+      stats: { subscribers: "134", views: "97.6K", videos: "52" },
     },
 
     /* 👉 Template for a new card — copy, remove the comment marks, edit:
@@ -57,16 +56,10 @@ const SITE = {
       style: "featured",
       title: "Paris Travel Guide 🗼",
       url: "https://your-link-here",
-      image: "images/cards/card-3/image.jpg",
+      image: "images/cards/card-1/image.jpg",
     },
     */
 
-    {
-      style: "button",
-      title: "Subscribe to our YouTube channel ✨",
-      url: "https://www.youtube.com/@LoveonLoop1?sub_confirmation=1",
-      icon: "youtube",
-    },
     {
       style: "button",
       title: "DM us on Instagram 💌",

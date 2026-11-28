@@ -14,8 +14,10 @@ Linktree/
     ├── header/
     │   └── image.jpg           ← big top photo
     ├── cards/
-    │   ├── card-1/image.jpg    ← photo for card 1
-    │   └── card-2/image.jpg    ← photo for card 2
+    │   └── card-1/image.jpg    ← photo for a new card (create folders as needed)
+    ├── youtube/
+    │   ├── banner.jpg          ← YouTube channel banner
+    │   └── profile.jpg         ← YouTube profile picture
     └── shop/
         ├── product-1/image.jpg
         └── product-2/image.jpg
@@ -23,7 +25,7 @@ Linktree/
 
 ## Add a new card
 
-1. Create a folder: `images/cards/card-3/`
+1. Create a folder: `images/cards/card-1/`
 2. Put your photo in it and name it `image.jpg` (landscape photos look best)
 3. Open `config.js`, find the `links: [` section, and add:
 
@@ -32,7 +34,7 @@ Linktree/
      style: "featured",
      title: "Paris Travel Guide 🗼",
      url: "https://your-link-here",
-     image: "images/cards/card-3/image.jpg",
+     image: "images/cards/card-1/image.jpg",
    },
    ```
 
@@ -44,6 +46,12 @@ Use `style: "button"` instead for a slim button. Buttons can take `icon: "youtub
 ## Add a shop product
 
 Same idea: create `images/shop/product-3/image.jpg`, then add a block to the `shop: [` section of `config.js`.
+
+## Update YouTube stats
+
+In `config.js`, find the `style: "youtube"` block and edit the numbers in
+`stats: { subscribers: "134", views: "97.6K", videos: "52" }`.
+To change the banner or profile picture, replace the files in `images/youtube/` (keep the same names).
 
 ## Change the header photo
 

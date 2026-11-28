@@ -54,10 +54,39 @@ function renderSocials(socials = []) {
   });
 }
 
+function renderYouTube(item) {
+  const a = el("a", { ...linkAttrs(item.url), class: "yt-card" });
+  const top = el("div", { class: "yt-top" });
+  top.appendChild(el("img", { class: "yt-banner", src: item.banner, alt: "", loading: "lazy" }));
+  top.appendChild(el("img", { class: "yt-avatar", src: item.profile, alt: item.channelName || "" }));
+  a.appendChild(top);
+
+  const stats = el("div", { class: "yt-stats" });
+  const s = item.stats || {};
+  [["subscribers", "Subscribers"], ["views", "Views"], ["videos", "Videos"]].forEach(([key, label]) => {
+    if (!s[key]) return;
+    const box = el("div");
+    box.appendChild(text("strong", "", s[key]));
+    box.appendChild(text("span", "", label));
+    stats.appendChild(box);
+  });
+  a.appendChild(stats);
+
+  a.appendChild(text("div", "yt-title", item.title));
+  if (item.channelName) {
+    const ch = el("div", { class: "yt-channel" }, ICONS.youtube);
+    ch.appendChild(text("span", "", item.channelName));
+    a.appendChild(ch);
+  }
+  return a;
+}
+
 function renderLinks(links = []) {
   links.forEach((item) => {
     let a;
-    if (item.style === "featured") {
+    if (item.style === "youtube") {
+      a = renderYouTube(item);
+    } else if (item.style === "featured") {
       a = el("a", { ...linkAttrs(item.url), class: "card" });
       a.appendChild(el("img", { src: item.image, alt: item.title, loading: "lazy" }));
       a.appendChild(text("div", "card-title", item.title));
