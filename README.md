@@ -62,6 +62,12 @@ and saves the numbers to `data/youtube-stats.json`. Nothing to do!
 
 To change the banner or profile picture, replace the files in `images/youtube/` (keep the same names).
 
+## Visitor stats
+
+See visits, countries, where visitors came from (Instagram, WhatsApp…) and clicks on each card at
+**https://loveonloop.goatcounter.com** (log in with your GoatCounter account).
+Card clicks appear as `click: <card title>`. Nothing to update when you add new cards.
+
 ## Change the header photo
 
 Replace `images/header/image.jpg` with your new photo (keep the same name).

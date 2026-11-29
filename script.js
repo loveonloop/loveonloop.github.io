@@ -131,6 +131,17 @@ function renderLinks(links = []) {
   });
 }
 
+// Each click shows up in GoatCounter as an event, e.g. "click: 🇪🇪 Tallinn, Estonia, Europe"
+function setupClickTracking() {
+  document.querySelectorAll("#links a, #socials a").forEach((a) => {
+    const label = a.querySelector(".card-title") || a.querySelector(".yt-title") || a.querySelector(":scope > span:last-child");
+    const name = label?.textContent || a.getAttribute("aria-label") || a.href;
+    a.addEventListener("click", () => {
+      window.goatcounter?.count?.({ path: `click: ${name.trim()}`, title: a.href, event: true });
+    });
+  });
+}
+
 function setupShare() {
   $("shareBtn").addEventListener("click", async () => {
     const data = { title: document.title, url: location.href };
@@ -148,4 +159,5 @@ applyTheme(SITE.theme);
 renderHeader(SITE.header);
 renderSocials(SITE.socials);
 renderLinks(SITE.links);
+setupClickTracking();
 setupShare();
