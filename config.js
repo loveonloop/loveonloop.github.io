@@ -51,6 +51,15 @@ const SITE = {
       image: "images/cards/card-1/image.jpg",
     },
     {
+      style: "featured",
+      badge: "📍 Free guide",
+      title: "🇫🇮 Lapland, Finland, Europe",
+      subtitle: "A ferry, a night train and one very snowy fairytale — meeting Santa in Rovaniemi 🎅",
+      cta: "Open itinerary",
+      url: "images/cards/card-2/Lapland_Finland.pdf",
+      image: "images/cards/card-2/image.jpg",
+    },
+    {
       style: "youtube",
       title: "Watch Love on Loop videos",
       channelName: "Love on Loop <3",
